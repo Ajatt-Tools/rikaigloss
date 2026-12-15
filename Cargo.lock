@@ -621,33 +621,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
-name = "rikaigloss"
-version = "0.1.12"
-dependencies = [
- "anyhow",
- "byteorder",
- "clap",
- "divan",
- "flate2",
- "glob",
- "heck",
- "indexmap",
- "pretty_assertions",
- "rayon",
- "regex",
- "ripemd",
- "scraper",
- "serde",
- "serde_json",
- "sevenz-rust2",
- "simd-adler32",
- "tempfile",
- "tracing",
- "tracing-subscriber",
- "zip",
-]
-
-[[package]]
 name = "parking_lot"
 version = "0.12.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -848,6 +821,33 @@ name = "regex-syntax"
 version = "0.8.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dc897dd8d9e8bd1ed8cdad82b5966c3e0ecae09fb1907d58efaa013543185d0a"
+
+[[package]]
+name = "rikaigloss"
+version = "0.1.12"
+dependencies = [
+ "anyhow",
+ "byteorder",
+ "clap",
+ "divan",
+ "flate2",
+ "glob",
+ "heck",
+ "indexmap",
+ "pretty_assertions",
+ "rayon",
+ "regex",
+ "ripemd",
+ "scraper",
+ "serde",
+ "serde_json",
+ "sevenz-rust2",
+ "simd-adler32",
+ "tempfile",
+ "tracing",
+ "tracing-subscriber",
+ "zip",
+]
 
 [[package]]
 name = "ripemd"
