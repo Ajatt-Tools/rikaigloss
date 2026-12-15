@@ -20,7 +20,7 @@ At the moment it supports Rikaitan, Stardict and Mdict, and reads ABBYY Lingvo D
 
 ## Usage
 
-To install, download the binary for your platform from the [releases page](https://github.com/Ajatt-Tools/rikaigloss/releases), or use cargo:
+Install [rikaigloss from crates.io](https://crates.io/crates/rikaigloss) with Cargo:
 
 ```console
 $ cargo install rikaigloss

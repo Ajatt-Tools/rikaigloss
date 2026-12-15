@@ -1,6 +1,6 @@
 name: release
 
-# Push a tag to publish binaries on GitHub and the crate on crates.io.
+# Push a tag to publish a GitHub release and the crate on crates.io.
 # Bump `version` in Cargo.toml first, so the tag matches it:
 #
 #   git tag v26.12.15
@@ -19,11 +19,8 @@ jobs:
   ci:
     uses: ./.github/workflows/ci.yml
 
-  create-release:
-    name: Create release
-    needs: ci
-    permissions:
-      contents: write
+  check-version:
+    name: Verify release version
     runs-on: ubuntu-latest
 
     steps:
@@ -36,6 +33,17 @@ jobs:
           version=$(cargo metadata --locked --no-deps --format-version 1 | jq -er '.packages[0].version')
           test "$GITHUB_REF_NAME" = "v$version"
 
+  create-release:
+    name: Create release
+    needs: [ci, check-version]
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
       - name: Create draft release
         uses: taiki-e/create-gh-release-action@045e5c0ed9c50cc1f96de7e891a09ad3daea245f # v1.12.0
         with:
@@ -44,6 +52,8 @@ jobs:
 
   upload-binaries:
     name: Build ${{ matrix.name }}
+    # Users install from crates.io. Set this to true to resume binary uploads.
+    if: false
     needs: create-release
     permissions:
       contents: write
@@ -89,7 +99,11 @@ jobs:
 
   publish-release:
     name: Publish release
-    needs: upload-binaries
+    needs: [create-release, upload-binaries]
+    # A skipped build is fine, but a failed build should leave the release in draft.
+    if: >-
+      !cancelled() && needs.create-release.result == 'success' &&
+      (needs.upload-binaries.result == 'skipped' || needs.upload-binaries.result == 'success')
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -102,7 +116,8 @@ jobs:
 
   publish-crate:
     name: Publish to crates.io
-    needs: publish-release
+    # A shortage of macOS runners shouldn't block crate publication.
+    needs: [ci, check-version]
     runs-on: ubuntu-latest
     environment: crates-io
     permissions:
