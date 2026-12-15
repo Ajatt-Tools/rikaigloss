@@ -1,6 +1,6 @@
 [package]
 name = "rikaigloss"
-version = "0.1.12"
+version = "26.12.15.0"
 edition = "2024"
 license = "GPL-3.0"
 repository = "https://github.com/Ajatt-Tools/rikaigloss"
